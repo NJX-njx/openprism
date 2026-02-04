@@ -34,10 +34,22 @@ class Settings(BaseSettings):
     S3_SECRET_KEY: str = "minioadmin"
     S3_BUCKET: str = "openprism"
     S3_REGION: str = "us-east-1"
+    S3_FORCE_PATH_STYLE: bool = True
+    S3_PRESIGNED_EXPIRE_SECONDS: int = 900
+
+    # Upload limits
+    MAX_UPLOAD_SIZE_MB: int = 20
+    ALLOWED_BINARY_MIME: List[str] = [
+        "image/png",
+        "image/jpeg",
+        "image/gif",
+        "application/pdf",
+    ]
     
     # LaTeX
     LATEX_COMPILER: str = "pdflatex"
     LATEX_TIMEOUT: int = 60
+    LATEX_NO_SHELL_ESCAPE: bool = True
     
     class Config:
         env_file = ".env"
